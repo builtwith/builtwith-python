@@ -11,8 +11,8 @@ from builtwith_official import AsyncBuiltWith, BuiltWith, ResponseError
         (
             "lists_pages",
             ["Shopify"],
-            {"NextOffset": "opaque"},
-            {"NextOffset": "END"},
+            {"NextOffset": "opaque", "Results": []},
+            {"NextOffset": "END", "Results": [{"D": "example.com"}]},
             "OFFSET",
             "opaque",
             {},
@@ -66,6 +66,9 @@ async def test_pagination(asynchronous, method, args, first, last, wire, expecte
         requests.append(r)
         assert r.url.host == "api.builtwith.com"
         assert "KEY" not in r.url.params
+        if method == "lists_pages":
+            assert r.url.params["BUSINESS_MODEL"] == "B2B,B2C"
+            assert r.url.params["META"] == "yes"
         if len(requests) == 1:
             return httpx.Response(200, json=first, headers=headers)
         assert r.url.params[wire] == expected
@@ -77,6 +80,8 @@ async def test_pagination(asynchronous, method, args, first, last, wire, expecte
         "key", transport=httpx.MockTransport(handler)
     )
     kwargs = {"search": "payments"} if method == "mcp_registry_pages" else {}
+    if method == "lists_pages":
+        kwargs = {"business_model": "B2B,B2C", "meta": True}
     iterator = getattr(client, method)(*args, **kwargs)
     if asynchronous:
         async with client:

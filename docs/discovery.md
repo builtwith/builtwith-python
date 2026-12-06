@@ -17,7 +17,7 @@ The workspace contains separate Git repositories, not one root Git repository.
 - Existing CI publishes Node packages on version tags. Python gets independent build
   validation without adding Python to existing project workflows.
 - The local API project's `llms.txt` and `llms-full.txt` provide newer verified contracts:
-  Domain v26, Lists v13, Relationships v5, registry v2, header authentication, pagination,
+  Domain and Lists APIs, Relationships v5, registry v2, header authentication, pagination,
   response shapes, rate/credit headers and access guidance.
 - The documented public OpenAPI URL describes `/agent/*` x402 payment routes, not a
   complete specification of the regular REST API. It is not used to generate this SDK.

@@ -1,7 +1,7 @@
 [
   {
     "method": "domain",
-    "path": "/v26/api.json",
+    "path": "/v27/api.json",
     "required_signature": "lookup: str | list[str]",
     "options": [
       "hide_text: bool | None = None",
@@ -63,7 +63,7 @@
   },
   {
     "method": "lists",
-    "path": "/lists13/api.json",
+    "path": "/lists14/api.json",
     "required_signature": "tech: str",
     "options": [
       "offset: str | None = None",
@@ -83,7 +83,11 @@
       "tranco: str | None = None",
       "majestic: str | None = None",
       "bws: str | None = None",
-      "ecat: str | None = None",
+      "ecommerce_category: str | None = None",
+      "primary_business: str | None = None",
+      "business_model: str | None = None",
+      "target_customer: str | None = None",
+      "customer_size: str | None = None",
       "aim: str | None = None",
       "aio: str | None = None",
       "air: str | None = None",
@@ -108,7 +112,11 @@
       "TRANCO",
       "MAJESTIC",
       "BWS",
-      "ECAT",
+      "ECOMMERCE_CATEGORY",
+      "PRIMARY_BUSINESS",
+      "BUSINESS_MODEL",
+      "TARGET_CUSTOMER",
+      "CUSTOMER_SIZE",
       "AIM",
       "AIO",
       "AIR",
@@ -116,6 +124,28 @@
     ],
     "pagination": "lists",
     "authentication": true
+  },
+  {
+    "method": "ecommerce_categories",
+    "path": "/lists14/api.json",
+    "required_signature": "",
+    "options": [],
+    "parameters": [
+      "ECOMMERCE_CATEGORIES"
+    ],
+    "pagination": null,
+    "authentication": false
+  },
+  {
+    "method": "primary_businesses",
+    "path": "/lists14/api.json",
+    "required_signature": "",
+    "options": [],
+    "parameters": [
+      "PRIMARY_BUSINESSES"
+    ],
+    "pagination": null,
+    "authentication": false
   },
   {
     "method": "ask",

@@ -116,9 +116,11 @@ per second / 8 concurrent requests generally, and 1 request per second for the M
 
 ```python
 with BuiltWith() as client:
-    for page in client.lists_pages("Shopify", country="US", max_pages=5):
+    for page in client.lists_pages("Shopify", business_model="B2B", meta=True, max_pages=5):
         print(page.data)
 ```
+
+Domain metadata includes `BusinessModel`, `TargetCustomer`, and `CustomerSize` arrays of `{Name, Likelihood}`. Use `client.ecommerce_categories()` and `client.primary_businesses()` to discover Lists filter values without credentials. Filtered pages can be empty before `NextOffset` reaches `END`.
 
 Async: `async for page in client.lists_pages(...)`.
 Page iterators are lazy, preserve filters, yield complete `APIResponse` objects, stop
@@ -135,9 +137,9 @@ See the [complete method signatures](https://github.com/builtwith/builtwith-pyth
 
 | Capability | API version / access |
 | --- | --- |
-| Domain, changes, relationships | v26, change1, rv5; credits |
+| Domain, changes, relationships | Credits |
 | Free summary, trends, account identity and usage | free1, trends/v6, whoamiv1, usagev2; key, no credits |
-| Lists and keyword search | lists13, kws1; subscription required |
+| Lists and keyword search | Subscription required |
 | Ask, company-to-URL, tags, recommendations, redirects, keywords | ask1, ctu3, tag1, rec1, redirect1, kw2; credits |
 | Product, trust, vector search | productv1, trustv2, vector/v1; credits |
 | VAT | vat1; 1 credit per domain returning records, 1–16 domains |

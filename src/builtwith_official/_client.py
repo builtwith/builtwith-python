@@ -54,7 +54,7 @@ class BuiltWith:
             transport=transport,
             follow_redirects=False,
             trust_env=False,
-            headers={"User-Agent": "builtwith-official-python/0.1.1", "Accept": "application/json"},
+            headers={"User-Agent": "builtwith-official-python/0.2.0", "Accept": "application/json"},
         )
 
     def close(self) -> None:
@@ -146,7 +146,7 @@ class BuiltWith:
         first_detected: str | None = None,
         last_detected: str | None = None,
     ) -> APIResponse:
-        """Request /v26/api.json. See docs/api-reference.md."""
+        """Request /v27/api.json. See docs/api-reference.md."""
         params: Params = {
             "LOOKUP": validate_lookup(lookup),
             "HIDETEXT": hide_text,
@@ -160,7 +160,7 @@ class BuiltWith:
             "FDRANGE": first_detected,
             "LDRANGE": last_detected,
         }
-        return self._request("/v26/api.json", params, public=False)
+        return self._request("/v27/api.json", params, public=False)
 
     def changes(self, lookup: str | list[str], *, since: str | None = None) -> APIResponse:
         """Request /change1/api.json. See docs/api-reference.md."""
@@ -203,12 +203,17 @@ class BuiltWith:
         majestic: str | None = None,
         bws: str | None = None,
         ecat: str | None = None,
+        ecommerce_category: str | None = None,
+        primary_business: str | None = None,
+        business_model: str | None = None,
+        target_customer: str | None = None,
+        customer_size: str | None = None,
         aim: str | None = None,
         aio: str | None = None,
         air: str | None = None,
         aiv: str | None = None,
     ) -> APIResponse:
-        """Request /lists13/api.json. See docs/api-reference.md."""
+        """Request /lists14/api.json. See docs/api-reference.md."""
         if all_sites and since is not None:
             raise ValueError("all_sites and since cannot be combined")
         params: Params = {
@@ -231,12 +236,25 @@ class BuiltWith:
             "MAJESTIC": majestic,
             "BWS": bws,
             "ECAT": ecat,
+            "ECOMMERCE_CATEGORY": ecommerce_category,
+            "PRIMARY_BUSINESS": primary_business,
+            "BUSINESS_MODEL": business_model,
+            "TARGET_CUSTOMER": target_customer,
+            "CUSTOMER_SIZE": customer_size,
             "AIM": aim,
             "AIO": aio,
             "AIR": air,
             "AIV": aiv,
         }
-        return self._request("/lists13/api.json", params, public=False)
+        return self._request("/lists14/api.json", params, public=False)
+
+    def ecommerce_categories(self) -> APIResponse:
+        """List ecommerce categories and the IDs accepted by the Lists API."""
+        return self._request("/lists14/api.json", {"ECOMMERCE_CATEGORIES": "yes"}, public=True)
+
+    def primary_businesses(self) -> APIResponse:
+        """List primary businesses and the IDs accepted by the Lists API."""
+        return self._request("/lists14/api.json", {"PRIMARY_BUSINESSES": "yes"}, public=True)
 
     def lists_pages(
         self,
@@ -260,13 +278,18 @@ class BuiltWith:
         majestic: str | None = None,
         bws: str | None = None,
         ecat: str | None = None,
+        ecommerce_category: str | None = None,
+        primary_business: str | None = None,
+        business_model: str | None = None,
+        target_customer: str | None = None,
+        customer_size: str | None = None,
         aim: str | None = None,
         aio: str | None = None,
         air: str | None = None,
         aiv: str | None = None,
         max_pages: int = 100,
     ) -> Iterator[APIResponse]:
-        """Iterate response pages from /lists13/api.json. See docs/api-reference.md."""
+        """Iterate response pages from /lists14/api.json. See docs/api-reference.md."""
         if all_sites and since is not None:
             raise ValueError("all_sites and since cannot be combined")
         params: Params = {
@@ -289,12 +312,17 @@ class BuiltWith:
             "MAJESTIC": majestic,
             "BWS": bws,
             "ECAT": ecat,
+            "ECOMMERCE_CATEGORY": ecommerce_category,
+            "PRIMARY_BUSINESS": primary_business,
+            "BUSINESS_MODEL": business_model,
+            "TARGET_CUSTOMER": target_customer,
+            "CUSTOMER_SIZE": customer_size,
             "AIM": aim,
             "AIO": aio,
             "AIR": air,
             "AIV": aiv,
         }
-        yield from self._pages("/lists13/api.json", params, "lists", max_pages)
+        yield from self._pages("/lists14/api.json", params, "lists", max_pages)
 
     def ask(
         self,

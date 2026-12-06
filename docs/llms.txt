@@ -19,7 +19,7 @@ Use with BuiltWith() as client; result = client.domain("example.com", no_pii=Tru
 Async: async with AsyncBuiltWith() as client; result = await client.domain("example.com").
 result.data preserves JSON fields; result.headers provides credit/rate headers.
 API calls can spend credits. usage(), whoami(), trends(), free(), mcp_registry() are
-documented credit-free with a key; vat_types() and mcp_categories() need no key.
+documented credit-free with a key; vat_types(), mcp_categories(), ecommerce_categories(), and primary_businesses() need no key.
 Lists and keyword search require subscription access. Inspect whoami() for account limits.
 Use *_pages methods lazily; set max_pages to bound agent cost. Retry defaults are zero.
 Do not retry bulk_submit() or bulk_result() automatically.

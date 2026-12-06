@@ -14,7 +14,7 @@ from .exceptions import (
 )
 from .models import APIResponse, JSONValue
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 __all__ = [
     "APIError",
     "APIResponse",

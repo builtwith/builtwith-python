@@ -25,7 +25,7 @@ Close pooled connections and the supplied transport.
 def domain(self, lookup: str | list[str], *, hide_text: bool | None=None, hide_dl: bool | None=None, live_only: bool | None=None, no_meta: bool | None=None, no_pii: bool | None=None, no_attr: bool | None=None, ip: bool | None=None, trust: bool | None=None, first_detected: str | None=None, last_detected: str | None=None) -> APIResponse ...
 ```
 
-Request /v26/api.json. See docs/api-reference.md.
+Request /v27/api.json. See docs/api-reference.md.
 
 ```python
 def changes(self, lookup: str | list[str], *, since: str | None=None) -> APIResponse ...
@@ -46,16 +46,18 @@ def relationships_pages(self, lookup: str, *, page: int | None=None, ip: bool | 
 Iterate response pages from /rv5/api.json. See docs/api-reference.md.
 
 ```python
-def lists(self, tech: str, *, offset: str | None=None, country: str | None=None, since: str | None=None, all_sites: bool | None=None, meta: bool | None=None, other_techs: str | None=None, spend: str | None=None, revenue: str | None=None, sku: str | None=None, followers: str | None=None, employees: str | None=None, sitemap: str | None=None, pagerank: str | None=None, bwrank: str | None=None, tranco: str | None=None, majestic: str | None=None, bws: str | None=None, ecat: str | None=None, aim: str | None=None, aio: str | None=None, air: str | None=None, aiv: str | None=None) -> APIResponse ...
+def lists(self, tech: str, *, offset: str | None=None, country: str | None=None, since: str | None=None, all_sites: bool | None=None, meta: bool | None=None, other_techs: str | None=None, spend: str | None=None, revenue: str | None=None, sku: str | None=None, followers: str | None=None, employees: str | None=None, sitemap: str | None=None, pagerank: str | None=None, bwrank: str | None=None, tranco: str | None=None, majestic: str | None=None, bws: str | None=None, ecommerce_category: str | None=None, primary_business: str | None=None, business_model: str | None=None, target_customer: str | None=None, customer_size: str | None=None, aim: str | None=None, aio: str | None=None, air: str | None=None, aiv: str | None=None) -> APIResponse ...
 ```
 
-Request /lists13/api.json. See docs/api-reference.md.
+Request /lists14/api.json. See docs/api-reference.md.
 
 ```python
-def lists_pages(self, tech: str, *, offset: str | None=None, country: str | None=None, since: str | None=None, all_sites: bool | None=None, meta: bool | None=None, other_techs: str | None=None, spend: str | None=None, revenue: str | None=None, sku: str | None=None, followers: str | None=None, employees: str | None=None, sitemap: str | None=None, pagerank: str | None=None, bwrank: str | None=None, tranco: str | None=None, majestic: str | None=None, bws: str | None=None, ecat: str | None=None, aim: str | None=None, aio: str | None=None, air: str | None=None, aiv: str | None=None, max_pages: int=100) -> Iterator[APIResponse] ...
+def lists_pages(self, tech: str, *, offset: str | None=None, country: str | None=None, since: str | None=None, all_sites: bool | None=None, meta: bool | None=None, other_techs: str | None=None, spend: str | None=None, revenue: str | None=None, sku: str | None=None, followers: str | None=None, employees: str | None=None, sitemap: str | None=None, pagerank: str | None=None, bwrank: str | None=None, tranco: str | None=None, majestic: str | None=None, bws: str | None=None, ecommerce_category: str | None=None, primary_business: str | None=None, business_model: str | None=None, target_customer: str | None=None, customer_size: str | None=None, aim: str | None=None, aio: str | None=None, air: str | None=None, aiv: str | None=None, max_pages: int=100) -> Iterator[APIResponse] ...
 ```
 
-Iterate response pages from /lists13/api.json. See docs/api-reference.md.
+Use the same filters on every page. Continue through empty pages until `NextOffset` is `END`.
+
+`ecommerce_categories()` and `primary_businesses()` return public lists of filter IDs and display names.
 
 ```python
 def ask(self, query: str, *, commit: bool | None=None, next_offset: str | None=None, meta: bool | None=None) -> APIResponse ...
